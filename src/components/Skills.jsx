@@ -94,7 +94,28 @@ function SkillRow({ title, skills, paused, direction }) {
                 }}
               >
                 <div className={`skill-card-face ${paused ? "skill-card-face-paused" : ""}`}>
-                  <img src={skill.logo} alt={skill.name} loading="lazy" className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12" />
+                  <div className="relative isolate h-10 w-10 transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12">
+                    <img
+                      src={skill.logo}
+                      alt={skill.name}
+                      loading="lazy"
+                      className="h-full w-full object-contain grayscale brightness-110"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-primary mix-blend-color"
+                      style={{
+                        WebkitMaskImage: `url(${skill.logo})`,
+                        maskImage: `url(${skill.logo})`,
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskPosition: "center",
+                        maskPosition: "center",
+                      }}
+                    />
+                  </div>
                   <span className="mt-2 text-xs font-semibold text-foreground">{skill.name}</span>
                 </div>
               </div>
