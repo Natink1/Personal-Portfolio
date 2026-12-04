@@ -7,60 +7,107 @@ import biotime from "@/assets/proj-biotime.jpg";
 import logos from "@/assets/proj-logos.jpg";
 import brand from "@/assets/proj-brand.jpg";
 import social from "@/assets/proj-social.jpg";
+import demandLink from "@/data/Projects/deman-link.jpg";
+import emr1 from "@/data/Projects/emr1.png";
+import emr2 from "@/data/Projects/emr2.png";
+import mohActivityTracker from "@/data/Projects/Moh-activity tracker.png";
+import licenseTracker from "@/data/Projects/license-tracker.png";
 
 export const categories = ["All", "Backend", "IT Systems", "Branding"];
 
 export const projects = [
   {
     id: 1,
-    title: "EMR Backend",
+    title: "Physiotherapy EMR",
     description:
-      "Enterprise Electronic Medical Record (EMR) backend platform managing patient records, clinical workflows, appointments, and secure doctor-patient access.",
+      "Backend architecture and clinical workflows for a multi-branch Physiotherapy EMR—managing patient records, specialized assessments, treatment sessions, and branch analytics.",
+    features: [
+      "Multi-branch analytics dashboard & patient demographics",
+      "Specialized physiotherapy & neuro-motor assessment forms",
+      "Patient check-in, sessions, vital signs & prescriptions",
+      "Role-based access control across clinic branches",
+    ],
     category: "Backend",
-    tags: ["Laravel", "PHP", "MySQL", "Healthcare API"],
-    image: laravelBusiness,
+    tags: ["Laravel", "PHP", "MySQL", "Backend", "Healthcare"],
+    image: emr1,
+    images: [
+      { src: emr1, label: "Dashboard" },
+      { src: emr2, label: "Patient List" },
+    ],
   },
   {
     id: 2,
-    title: "Demand Link App",
+    title: "Droga Demand Link",
     description:
-      "Full-stack web application linking supply and demand across enterprise distribution channels with inventory management and order routing.",
+      "Backend APIs and architecture for Droga Pharma's mobile field companion—powering pharmacy management, order tracking, wholesaler routing, and real-time team operations.",
+    features: [
+      "Analytics dashboard & regional sales metrics",
+      "Pharmacy directory with Grade A/B/C & Maps routing",
+      "Real-time order flow & wholesaler directory",
+      "Pharmaceutical product catalog & digital monographs",
+      "Rep performance tracking, chat & RBAC user management",
+    ],
     category: "Backend",
-    tags: ["Laravel", "REST API", "Database Design", "Web App"],
-    image: laravelApi,
+    tags: ["Laravel", "REST API", "Backend", "MySQL", "RBAC"],
+    image: demandLink,
+    mockup: "mobile",
   },
   {
     id: 3,
-    title: "Activity Tracker Backend",
+    title: "MoH Activity Tracker",
     description:
-      "High-throughput activity logging service providing real-time user event tracking, audit logs, background queue processing, and telemetry reporting.",
+      "Laravel backend for the Ministry of Health (Health & Innovation LEO) employee and department activity tracker—powering PMS workflows, fiscal-year KPIs, and performance reporting.",
+    features: [
+      "Employee & department activity tracking (PMS)",
+      "Fiscal-year KPI & monthly comparative trends",
+      "Organization structure & role-based access",
+      "Departmental performance & compliance reports",
+    ],
     category: "Backend",
-    tags: ["Node.js", "Laravel", "REST API", "WebSockets"],
-    image: laravelApi,
+    tags: ["Laravel", "PHP", "MySQL", "REST API", "PMS"],
+    image: mohActivityTracker,
   },
   {
     id: 4,
-    title: "Licence Tracker App",
+    title: "License Tracker App",
     description:
-      "Automated enterprise license tracker monitoring software seat entitlements, expiration dates, renewal notifications, and vendor compliance.",
+      "Full-stack automated license and subscription tracker built with Laravel, MySQL, and Filament PHP—storing product keys, SIM & fiscal printer numbers, and sending expiry alerts.",
+    features: [
+      "Automated renewal & near-expiry notifications",
+      "Key vault for telecom SIMs, fiscal printers & cloud subscriptions",
+      "Company, category & device status analytics",
+      "Full-stack Laravel, MySQL & Filament PHP dashboard",
+    ],
     category: "Backend",
-    tags: ["Laravel", "Filament PHP", "MySQL", "Automation"],
-    image: laravelBusiness,
+    tags: ["Laravel", "Filament PHP", "MySQL", "Full-Stack", "Automation"],
+    image: licenseTracker,
   },
   {
     id: 5,
-    title: "Admin Dashboards for Websites",
+    title: "20+ Website Admin Dashboards",
     description:
-      "Bespoke administrative control panels crafted with Laravel and Filament PHP, featuring user permission management (RBAC), CRUD interfaces, and analytics.",
+      "Built custom admin panels for over 20 production websites using Laravel and Filament PHP—delivering RBAC permissions, CMS/CRUD workflows, and real-time analytics.",
+    features: [
+      "20+ production website admin panels delivered",
+      "Role-based access control (RBAC) & user management",
+      "Custom Filament PHP resources, forms & tables",
+      "Analytics widgets, media management & audit logs",
+    ],
     category: "Backend",
-    tags: ["Filament PHP", "Laravel", "RBAC", "CRUD"],
+    tags: ["Filament PHP", "Laravel", "MySQL", "RBAC"],
     image: adminDashboard,
   },
   {
     id: 6,
-    title: "CCTV Installation",
+    title: "25+ Site CCTV Installations",
     description:
-      "Full-perimeter IP camera surveillance deployment with Hikvision equipment, NVR network storage, and remote mobile/desktop monitoring configuration.",
+      "Full-perimeter IP camera surveillance deployed across 25+ sites with Hikvision equipment, NVR network storage, and remote mobile/desktop monitoring.",
+    features: [
+      "25+ commercial & residential sites deployed",
+      "Hikvision IP camera & NVR network setup",
+      "Structured cabling, PoE switching & power backup",
+      "Remote mobile & desktop live monitoring",
+    ],
     category: "IT Systems",
     tags: ["Hikvision", "IP CCTV", "NVR", "Security Ops"],
     image: cctv,

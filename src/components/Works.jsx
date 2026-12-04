@@ -3,9 +3,59 @@ import { createPortal } from "react-dom";
 import { ArrowUpRight, X } from "lucide-react";
 import { categories, projects } from "@/data/projects";
 
+function ProjectPreview({ project, variant = "card", imageSrc }) {
+  const src = imageSrc || project.image;
+  if (project.mockup === "mobile") {
+    const isModal = variant === "modal";
+    return (
+      <div
+        className={`relative flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-background ${
+          isModal ? "p-5 sm:p-6" : "p-3"
+        }`}
+      >
+        <div
+          className={`relative h-full aspect-[9/19.5] overflow-hidden bg-black shadow-2xl border-zinc-700/90 ${
+            isModal
+              ? "rounded-[1.75rem] border-[5px] ring-1 ring-white/10"
+              : "rounded-[1.25rem] border-[3.5px] ring-1 ring-white/10 transition-transform duration-700 group-hover:scale-105"
+          }`}
+        >
+          <div
+            className={`pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-zinc-900/90 ${
+              isModal ? "top-1.5 h-2.5 w-10" : "top-1 h-1.5 w-7"
+            }`}
+          />
+          <img
+            src={src}
+            alt={project.title}
+            loading={isModal ? "eager" : "lazy"}
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={project.title}
+      width={1024}
+      height={768}
+      loading={variant === "modal" ? "eager" : "lazy"}
+      className={
+        variant === "modal"
+          ? "h-full w-full object-cover object-top"
+          : "h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+      }
+    />
+  );
+}
+
 export default function Works() {
   const [active, setActive] = useState("All");
   const [selected, setSelected] = useState(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   // Prevent background page from scrolling when modal is open
   useEffect(() => {
@@ -73,15 +123,8 @@ export default function Works() {
               className="glass-card glow-on-hover group relative overflow-hidden rounded-2xl border border-border/70 transition-all hover:border-primary/50"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  width={1024}
-                  height={768}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent opacity-85" />
+                <ProjectPreview project={p} variant="card" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent opacity-85" />
                 <div className="absolute left-3 top-3">
                   <span className="glass rounded-md px-2.5 py-1 font-sans text-xs font-medium text-primary border border-primary/20 backdrop-blur-md">
                     {p.category}
@@ -89,7 +132,10 @@ export default function Works() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setSelected(p)}
+                  onClick={() => {
+                    setActiveImageIndex(0);
+                    setSelected(p);
+                  }}
                   className="absolute inset-0 flex items-end justify-end p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10 cursor-pointer"
                   aria-label={`View ${p.title}`}
                 >
@@ -142,14 +188,30 @@ export default function Works() {
               >
                 <X className="h-4 w-4" />
               </button>
-              <div className="aspect-[16/10] overflow-hidden">
-                <img
-                  src={selected.image}
-                  alt={selected.title}
-                  width={1024}
-                  height={768}
-                  className="h-full w-full object-cover"
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <ProjectPreview
+                  project={selected}
+                  variant="modal"
+                  imageSrc={selected.images?.[activeImageIndex]?.src}
                 />
+                {selected.images?.length > 1 && (
+                  <div className="absolute bottom-3 left-3 z-10 flex gap-1.5 rounded-full bg-background/80 p-1 backdrop-blur-md border border-border/60">
+                    {selected.images.map((img, idx) => (
+                      <button
+                        key={img.label}
+                        type="button"
+                        onClick={() => setActiveImageIndex(idx)}
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                          activeImageIndex === idx
+                            ? "bg-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {img.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
               <div className="p-6 sm:p-8">
                 <div className="flex items-center gap-2">
@@ -166,6 +228,26 @@ export default function Works() {
                 <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted-foreground">
                   {selected.description}
                 </p>
+                {selected.features?.length > 0 && (
+                  <ul className="mt-4 space-y-2 border-l-2 border-primary/30 pl-4 text-xs sm:text-sm text-muted-foreground">
+                    {selected.features.map((feature) => {
+                      const [label, ...rest] = feature.split(":");
+                      const hasLabel = rest.length > 0;
+                      return (
+                        <li key={feature} className="leading-relaxed">
+                          {hasLabel ? (
+                            <>
+                              <span className="font-semibold text-foreground">{label}:</span>
+                              {rest.join(":")}
+                            </>
+                          ) : (
+                            feature
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {selected.tags.map((t) => (
                     <span
