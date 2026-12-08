@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, Code2, Server, Sparkles, Github, Cpu } from "lucide-react";
+import { ArrowRight, Send, Code2, Server, Sparkles, Github, Cpu } from "lucide-react";
 import { useEffect, useState } from "react";
 import portrait1 from "@/assets/portrait.png";
 import portrait2 from "@/assets/portrait2.png";
@@ -82,10 +82,13 @@ export default function Hero() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href="#contact"
+              href="https://t.me/Natink48"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat with Natnael on Telegram"
               className="glass inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
             >
-              <Mail className="h-4 w-4" />
+              <Send className="h-4 w-4" />
               Let&apos;s talk
             </a>
             <a
