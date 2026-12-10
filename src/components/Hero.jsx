@@ -86,9 +86,9 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="Chat with Natnael on Telegram"
-              className="glass inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+              className="inline-flex items-center gap-2 rounded-md border border-primary/50 bg-primary/15 px-6 py-3 text-sm font-semibold text-foreground shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary/25 hover:text-primary"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-4 w-4 text-primary" />
               Let&apos;s talk
             </a>
             <a
@@ -96,9 +96,9 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="View GitHub profile"
-              className="glass grid h-11 w-11 place-items-center rounded-md text-muted-foreground transition-colors hover:text-primary"
+              className="grid h-11 w-11 place-items-center rounded-md border border-border bg-card/80 text-foreground shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary/15 hover:text-primary"
             >
-              <Github className="h-4 w-4" />
+              <Github className="h-5 w-5" />
             </a>
           </div>
 
